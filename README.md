@@ -4,6 +4,12 @@ An answer to the timing part of [MathOverflow question 128796](https://mathoverf
 
 Put unit point masses at the integers, all initially at rest. Move mass zero to $\epsilon$, where $0<\epsilon<1/2$. Use the attractive inverse-square law on the line with $G=1$. The source asks about collision time, initial directions, and the identity of the first colliding pair. [Is It Solved entry](https://isitsolved.com/longlist/IIS-L-26765) · [Left to Solve entry](https://lefttosolve.com/p/mo-128796) · [Original MathOverflow question](https://mathoverflow.net/questions/128796/infinitely-many-planets-on-a-line-with-newtonian-gravity)
 
+**Sharper result (added 2 December 2026).** The error term converges:
+$$
+ T_\epsilon=\frac{\log(1/\epsilon)+\tfrac12\log\log(1/\epsilon)}{\sqrt{7\zeta(3)}}+c+o(1),\qquad c\approx-0.0971091,
+$$
+where $c$ is an explicit convergent integral; no closed form is claimed. [Derivation](collision-constant.md). **First pair, partly.** At the onset of the nonlinear regime the pair $(0,1)$ provably has the smallest gap and the fastest closing speed, leading its nearest rivals by a relative margin of order $1/\log(1/\epsilon)$. We do not prove that it collides first, or that the first collision is not simultaneous. [Pair-ordering estimate](pair-order.md)
+
 **Collision-time theorem.** There is a positive finite first collision time $T_\epsilon$. In the localized solution class described below, as $\epsilon\downarrow0$,
 $$
  T_\epsilon=\frac{\log(1/\epsilon)+\tfrac12\log\log(1/\epsilon)}
@@ -74,11 +80,24 @@ An independent simulation by the referee ([simulate.py](simulate.py)): the latti
 | $10^{-100}$ | 80.22245 | 0.844 | −0.094 |
 | $10^{-300}$ | 239.16723 | 1.031 | −0.096 |
 
+A second simulation, started from the linear solution at small amplitude ([simulate_small_eps.py](simulate_small_eps.py)), reaches far smaller $\epsilon$ and agrees with the constant $c=-0.0971091317$ computed independently from the integral ([constant.py](constant.py)):
+
+| $\epsilon$ | $T_\epsilon-[\log(1/\epsilon)+\tfrac12\log\log(1/\epsilon)]/\Lambda$ | first pair | second-smallest gap at impact |
+|---|---|---|---|
+| $10^{-300}$ | −0.0958779 | (0,1) | 0.043 |
+| $10^{-1000}$ | −0.0966944 | (0,1) | 0.019 |
+| $10^{-3000}$ | −0.0969571 | (0,1) | 0.009 |
+| $10^{-10000}$ | −0.0970590 | (0,1) | 0.004 |
+| $10^{-30000}$ | −0.0970911 | (0,1) | 0.002 |
+| $10^{-100000}$ | −0.0971034 | (0,1) | 0.0009 |
+
+The approach to $c$ fits $[\log L/(4\Lambda)+0.288]/L$ with $L=\log(1/\epsilon)$; that rate is numerical only. Note the last column: the runner-up gap at impact tends to zero, so neighbouring collisions become nearly simultaneous as $\epsilon\to0$, which is why proving which pair is first is delicate.
+
 Without the log-log term the difference drifts; with it the difference stays bounded and appears to settle near $-0.096$. In every run the first collision is between masses 0 and 1. That is numerical evidence only: which pair collides first is not proved here.
 
 ## Scope, credit and prior work
 
-**What the question asks and what is answered.** The question (score 22, no answers) asks whether there is positive time before any collision, whether masses 0 and 1 collide first, whether there is positive time before any planet turns around, and how long until the first collision, "perhaps just an approximation for small $\epsilon$". Answered here with proof: the collision time for small $\epsilon$, up to a bounded error; that a first collision happens at a finite positive time; and that all masses keep their initial directions for a positive time. Not answered: which pair collides first (numerically it is 0 and 1), and any quantitative statement at a fixed $\epsilon$.
+**What the question asks and what is answered.** The question (score 22, no answers) asks whether there is positive time before any collision, whether masses 0 and 1 collide first, whether there is positive time before any planet turns around, and how long until the first collision, "perhaps just an approximation for small $\epsilon$". Answered here with proof: the collision time for small $\epsilon$, up to a bounded error; that a first collision happens at a finite positive time; and that all masses keep their initial directions for a positive time. Not answered: which pair collides first (numerically it is 0 and 1 down to $\epsilon=10^{-100000}$, and it provably leads at the onset of the nonlinear regime), whether simultaneous collisions can occur, a closed form for $c$, and any quantitative statement at a fixed $\epsilon$.
 
 **Credit.** Positive collision-free time is sketched in Anthony Quas's comment on the question. The initial dipole forces and a heuristic that 0 and 1 collide first are in Luboš Motl's answer on Physics Stack Exchange, where another answer simulates 31 bodies at $\epsilon=0.1$ and finds about one unit of time, in line with $0.977$ above. [Physics discussion](https://physics.stackexchange.com/questions/56843/infinitely-many-planets-on-a-line-with-newtonian-gravity)
 
@@ -86,6 +105,6 @@ Without the log-log term the difference drifts; with it the difference stays bou
 
 **Prior work.** We found no earlier collision-time formula, logarithmic heuristic or growth rate $\sqrt{7\zeta(3)}$ for this chain in the threads or by web search. Not checked: the literature on Maxwell's ring of satellites, whose large-ring limit may contain the same lattice sum, so the linearisation itself should not be assumed new. If any of this is known, please open an issue and we will credit it.
 
-**How far it has been checked.** A written proof, read line by line by a second reader, with the independent simulation above. Two routine points are left implicit in the text: the algebra used in section 3 has no unit (harmless, since constant terms cancel before expansion), and the lower bound $T_\epsilon\ge t_\delta$. Not formalised in Lean.
+**How far it has been checked.** Written proofs, read line by line by a second reader, with the independent simulations above. The two newer notes are proved modulo routine detail: the weighted-norm bootstrap in the pair-ordering note is sketched, and the constant's derivation relies on it. Two routine points are left implicit in the text: the algebra used in section 3 has no unit (harmless, since constant terms cancel before expansion), and the lower bound $T_\epsilon\ge t_\delta$. Not formalised in Lean.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
